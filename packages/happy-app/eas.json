@@ -49,6 +49,15 @@
         "APP_ENV": "production",
         "SHARP_IGNORE_GLOBAL_LIBVIPS": "1"
       }
+    },
+    "production-no-gms": {
+      "autoIncrement": true,
+      "channel": "production-no-gms",
+      "env": {
+        "APP_ENV": "production",
+        "DISABLE_GMS": "true",
+        "SHARP_IGNORE_GLOBAL_LIBVIPS": "1"
+      }
     }
   },
   "submit": {

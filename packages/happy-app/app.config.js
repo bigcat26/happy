@@ -64,7 +64,6 @@ export default {
                 "android.permission.READ_MEDIA_VIDEO",
             ],
             package: bundleId,
-            googleServicesFile: "./google-services.json",
             intentFilters: variant === 'production' ? [
                 {
                     "action": "VIEW",
@@ -182,6 +181,7 @@ export default {
                 revenueCatStripeKey: process.env.EXPO_PUBLIC_REVENUE_CAT_STRIPE,
                 elevenLabsAgentId,
                 consoleLoggingDefault,
+                disableGms: process.env.DISABLE_GMS === 'true',
             }
         },
         owner: "bulkacorp"

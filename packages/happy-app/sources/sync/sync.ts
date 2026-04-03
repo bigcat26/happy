@@ -1482,6 +1482,13 @@ class Sync {
                 // Get the appropriate API key based on platform
                 let apiKey: string | undefined;
 
+                // Skip RevenueCat on Android builds without GMS
+                const disableGms = Constants.expoConfig?.extra?.disableGms === true;
+                if (Platform.OS === 'android' && disableGms) {
+                    console.log('RevenueCat: Skipping on no-GMS build');
+                    return;
+                }
+
                 if (Platform.OS === 'ios') {
                     apiKey = config.revenueCatAppleKey;
                 } else if (Platform.OS === 'android') {
